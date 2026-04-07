@@ -1,0 +1,18 @@
+deviceList:
+- name: "MQ_DEVICE"
+  profileName: "Test.Device.MQTT.Profile"
+  description: "General MQTT device"
+  labels: [ "MQTT" ]
+  protocols:
+    mqtt:
+      Schema: "tcp"
+      Host: "edgex-mqtt-broker-external"
+      Port: "1884"
+      ClientId: "CommandPublisher"
+      User: ""
+      Password: ""
+      CommandTopic: "command/MQ_DEVICE"
+  autoEvents:
+  - interval: "30s"
+    onChange: false
+    sourceName: "randnum"

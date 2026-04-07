@@ -1,0 +1,92 @@
+Writable:
+  LogLevel: DEBUG
+  InsecureSecrets:
+    mqtt:
+      SecretName: mqtt
+      SecretData:
+        username: ""
+        password: ""
+        cacert: ""
+        clientcert: ""
+        clientkey: ""
+    DB:
+      SecretName: "postgres"
+      SecretData:
+        username: "postgres"
+        password: "postgres"
+
+Service:
+  Host: edgex-device-mqtt
+  Port: 49982
+  ConnectRetries: 3
+  Labels: []
+  OpenMsg: "device mqtt started"
+  RequestTimeout: "5s"
+  EnableAsyncReadings: true
+  AsyncBufferSize: 16
+
+Database:
+  Host: "localhost"
+  Port: 5432
+  Timeout: "5s"
+  Type: "postgres"
+
+Registry:
+  Host: edgex-core-keeper
+  Port: 59890
+  CheckInterval: "10s"
+  FailLimit: 3
+  FailWaitTime: "10s"
+  Type: corekeeper
+
+Logging:
+  EnableRemote: false
+  File: ./device-mqtt.log
+
+Clients:
+  Data:
+    Name: edgex-core-data
+    Protocol: http
+    Host: edgex-core-data
+    Port: 59880
+    Timeout: 50000
+  Metadata:
+    Name: edgex-core-metadata
+    Protocol: http
+    Host: edgex-core-metadata
+    Port: 59881
+    Timeout: 50000
+
+Device:
+  DataTransform: true
+  InitCmd: ""
+  InitCmdArgs: ""
+  MaxCmdOps: 128
+  MaxCmdValueLen: 256
+  RemoveCmd: ""
+  RemoveCmdArgs: ""
+  ProfilesDir: /custom-config/profiles
+  DevicesDir: /custom-config/devices
+
+MessageBus:
+  Optional:
+    ClientId: "device-mqtt"
+
+MQTTBrokerInfo:
+  Schema: "tcp"
+  Host: "edgex-mqtt-broker-external"
+  Port: 1884
+  ClientId: "device-mqtt"
+  IncomingTopic: "DataTopic/#"
+  ResponseTopic: "command/response/+/+/+/+"
+  Qos: "0"
+  KeepAlive: "3600"
+  CredentialsRetryTime: 120 # Seconds
+  CredentialsRetryWait: 1 # Seconds
+  ConnEstablishingRetry: 10
+  ConnRetryWaitTime: 5
+  # AuthMode is the MQTT broker authentication mechanism. Currently, "none" and "usernamepassword" is the only AuthMode supported by this service, and the secret keys are "username" and "password".
+  AuthMode: "none"
+  CredentialsName: "credentials"
+  Writable:
+    ResponseFetchInterval: 500

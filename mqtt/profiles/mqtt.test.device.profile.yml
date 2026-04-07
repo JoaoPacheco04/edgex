@@ -1,0 +1,60 @@
+# mqtt.test.device.profile.yml
+name: "Test.Device.MQTT.Profile"
+manufacturer: "iot"
+model: "MQTT-DEVICE"
+description: "Test device profile"
+labels:
+  - "mqtt"
+  - "test"
+
+deviceResources:
+- name: randnum
+  isHidden: false
+  description: "device random number"
+  properties:
+    valueType: "Float64"
+    readWrite: "R"
+    minimum: 0
+    maximum: 100
+    readTopic: "command/{{.Device}}/randnum/get/{{.RequestId}}"
+    responseTopic: "command/response/{{.Device}}/randnum/get/{{.RequestId}}"
+- name: ping
+  isHidden: false
+  description: "device awake"
+  properties:
+    valueType: "String"
+    readWrite: "R"
+    defaultValue: "pong"
+    readTopic: "command/{{.Device}}/ping/get/{{.RequestId}}"
+    responseTopic: "command/response/{{.Device}}/ping/get/{{.RequestId}}"
+- name: message
+  isHidden: false
+  description: "device message"
+  properties:
+    valueType: "String"
+    readWrite: "RW"
+    readTopic: "command/{{.Device}}/message/get/{{.RequestId}}"
+    writeTopic: "command/{{.Device}}/message/set/{{.RequestId}}"
+    responseTopic: "command/response/{{.Device}}/message/{{.Operation}}/{{.RequestId}}"
+
+deviceCommands:
+- name: getRandnum
+  readWrite: "R"
+  isHidden: false
+  resourceOperations:
+    - { deviceResource: "randnum" }
+- name: getPing
+  readWrite: "R"
+  isHidden: false
+  resourceOperations:
+    - { deviceResource: "ping" }
+- name: getMessage
+  readWrite: "R"
+  isHidden: false
+  resourceOperations:
+    - { deviceResource: "message" }
+- name: setMessage
+  readWrite: "W"
+  isHidden: false
+  resourceOperations:
+    - { deviceResource: "message", parameter: { index: "1", valueType: "String" }}

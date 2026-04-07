@@ -1,0 +1,44 @@
+Writable:
+  LogLevel: "INFO"
+  InsecureSecrets:
+    mqtt:
+      path: "mqtt"
+      Secrets:
+        username: "edgex"
+        password: "password"
+        cacert: ""
+        clientcert: ""
+        clientkey: ""
+  Writable.Telemetry:
+    Interval: "30s"
+
+Service:
+  Host: "app-service-influx"
+  Port: 59780
+  StartupMsg: "App service export to InfluxDB has Started"
+
+MessageBus: # Configuration for the internal MQTT broker (for input)
+  Disabled: false
+  Type: "mqtt"
+  AuthMode: "none"
+  SecretName: ""
+  Optional:
+    ClientId: "app-influxdb-export"
+    QoS: "0"
+    KeepAlive: "10"
+    Retained: "false"
+    AutoReconnect: "true"
+    ConnectTimeout: "30"
+    CleanSession: "false"
+
+Trigger:
+  Type: "edgex-messagebus"
+  SubscribeTopics: "events/#"
+  
+MqttConfig: # Configuration for the external MQTT broker (for output)
+  BrokerAddress: "tcp://edgex-mqtt-broker-external:1884"
+  ClientId: "InfluxDBExport"
+  AutoReconnect: true
+  Topic: "influxdb/data" # The topic where InfluxDB/Telegraf will listen
+  AuthMode: "none"
+  SecretName: "mqtt"
